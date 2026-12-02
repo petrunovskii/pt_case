@@ -694,3 +694,6 @@ summary::after{display:none}
 @media(max-width:1200px){.telegram-app,.telegram-app:has(.tg-info-panel[hidden]){grid-template-columns:280px minmax(0,1fr)}.tg-info-panel{position:absolute;right:0;top:0;bottom:0;width:min(380px,100%);box-shadow:-15px 0 50px #0006;z-index:30}.telegram-app{position:relative}}
 @media(max-width:620px){.tg-info-panel{position:fixed;inset:118px 0 0 0;width:100%}}
 .tg-message-text p,.tg-message-text blockquote{text-align:left!important;hyphens:manual!important}
+.tg-chat-area{background:#07060d url("tg-bg.jpg") center top/560px auto repeat}
+.tg-messages{background:linear-gradient(180deg,#07060d00 0,#07060d00 100%)}
+@media(max-width:620px){.tg-chat-area{background-size:390px auto}}
