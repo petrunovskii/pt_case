@@ -484,3 +484,24 @@ summary::after{display:none}
 .case-card p{order:2;margin-top:auto;font-size:13px;color:var(--dim)}
 .case-card h2{order:3;margin:6px 0 0;font-size:clamp(21px,1.7vw,26px);font-weight:600;color:#fff;line-height:1.2}
 @media(max-width:620px){.case-card{min-height:220px}}
+/* Резюме решения */
+.brief{margin:0 0 22px;padding:22px 26px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line);font-size:18px;line-height:1.6;color:#e6e8eb;max-width:900px}
+.aud-grid{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.aud-grid li{padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:15px;line-height:1.4;color:#fff}
+.key-message{margin:0 0 30px;padding:24px 26px;border-radius:var(--radius);background:linear-gradient(145deg,#2a0c11 0%,#140709 55%,#0a0b0d 100%);border:1px solid #ff3b4e30;max-width:900px}
+.key-message span{display:block;font-size:13px;color:#ff7380;margin-bottom:8px;font-weight:500}
+.key-message p{margin:0;font-size:19px;line-height:1.55;color:#fff}
+.content-section h3{margin-top:34px}
+.content-section h4{font-size:18px;margin:26px 0 10px;color:#fff}
+.phase{margin:30px 0 0;padding:4px 0 6px 26px;border-left:2px solid var(--line-2)}
+.phase>h3{margin-top:10px;font-size:25px}
+.idea-card h4{font-size:19px;margin:0 0 12px}
+.idea-card{padding:24px 24px 4px}
+.side-nav .toc{display:flex;flex-direction:column;gap:0;margin:4px 0 10px 12px;padding-left:10px;border-left:1px solid var(--line)}
+.side-nav .toc a{font-size:13px;line-height:1.35;padding:7px 8px;color:var(--muted);border-radius:8px}
+.side-nav .toc a.toc-l2{padding-left:18px;font-size:12.5px;color:var(--dim)}
+.side-nav .toc a:hover{color:#fff;background:#ffffff0a}
+.full-reader .doc-h1{margin-top:60px;padding-top:28px;border-top:1px solid var(--line)}
+@media(max-width:900px){.aud-grid{grid-template-columns:1fr 1fr}.phase{padding-left:16px}}
+@media(max-width:620px){.aud-grid{grid-template-columns:1fr}}
+@media print{.brief,.aud-grid li,.key-message{background:#f4f5f6!important;color:#111!important;border:1px solid #ddd}.key-message p{color:#111}}
