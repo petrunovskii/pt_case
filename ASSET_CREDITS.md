@@ -1,12 +1,10 @@
-# Фирменные и медиаматериалы
+# Шрифты и медиаматериалы
 
-## Positive Technologies
+## Шрифт
 
-Шрифты TT Positive (Regular, DemiBold, Bold), Inter (Regular, Medium, Bold), логотип и знак:
+Inter (Regular, Medium, Bold) — автор Rasmus Andersson, лицензия SIL Open Font License 1.1: https://rsms.me/inter/
 
-https://github.com/positive-js/branding
-
-Официальный репозиторий Positive Technologies JavaScript community. Материалы используются в исходном виде; изменения в файлы шрифтов и логотипа не вносились. Лицензия репозитория — Creative Commons Attribution 4.0 International, полный текст сохранён в assets/PT-Branding-LICENSE.txt.
+Знак «ЮП», фавикон и иконки на сайте нарисованы для этого сайта. Логотипы, фирменные шрифты и иконки продуктов Positive Technologies не используются.
 
 ## PHDays Fest
 
