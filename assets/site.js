@@ -26,7 +26,7 @@
   const telegram=qs('.telegram-app');
   if(telegram){
     const rows=qsa('[data-channel]'),views=qsa('[data-channel-view]');
-    const activate=(id,updateHash=true,mobile=true)=>{if(!rows.some(r=>r.dataset.channel===id))id=rows[0].dataset.channel;rows.forEach(r=>{const on=r.dataset.channel===id;r.classList.toggle('active',on);r.setAttribute('aria-pressed',String(on));});views.forEach(v=>v.hidden=v.dataset.channelView!==id);if(mobile)document.body.classList.add('tg-chat-open');if(updateHash)history.replaceState(null,'','#'+id);const active=views.find(v=>!v.hidden);if(active)document.title=qs('h1',active).textContent+' · Посты для Telegram';};
+    const activate=(id,updateHash=true,mobile=true)=>{if(!rows.some(r=>r.dataset.channel===id))id=rows[0].dataset.channel;rows.forEach(r=>{const on=r.dataset.channel===id;r.classList.toggle('active',on);r.setAttribute('aria-pressed',String(on));});views.forEach(v=>v.hidden=v.dataset.channelView!==id);if(mobile)document.body.classList.add('tg-chat-open');if(updateHash)history.replaceState(null,'','#'+id);const active=views.find(v=>!v.hidden);if(active)document.title=qs('h1',active).textContent+'. Посты для Telegram';};
     rows.forEach(r=>r.addEventListener('click',()=>activate(r.dataset.channel)));
     const hash=location.hash.slice(1);activate(hash||'banksta',false,Boolean(hash));
     addEventListener('hashchange',()=>activate(location.hash.slice(1),false,true));
@@ -38,3 +38,30 @@
     document.addEventListener('keydown',e=>{if(e.key==='Escape'){info.hidden=true;document.body.classList.remove('tg-chat-open');}});
   }
 })();
+
+/* Форматы-баблы: описание в окне, листание стрелками */
+{
+  const dlg = document.getElementById('fmt-dialog');
+  if (dlg) {
+    const panels = [...dlg.querySelectorAll('.fmt-panel')];
+    const count = dlg.querySelector('.fmt-count');
+    let cur = 0;
+    const show = (k, push = true) => {
+      cur = (k + panels.length) % panels.length;
+      panels.forEach((p, i) => { p.hidden = i !== cur; });
+      count.textContent = (cur + 1) + ' из ' + panels.length;
+      dlg.querySelector('.fmt-scroll').scrollTop = 0;
+      if (!dlg.open) { try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); } }
+      if (push) { try { history.replaceState(null, '', '#format-' + (cur + 1)); } catch (e) {} }
+    };
+    const close = () => { dlg.close(); try { history.replaceState(null, '', location.pathname); } catch (e) {} };
+    document.querySelectorAll('.bubble[data-k]').forEach(b => b.addEventListener('click', () => show(+b.dataset.k)));
+    dlg.querySelectorAll('[data-fmt-prev]').forEach(b => b.addEventListener('click', () => show(cur - 1)));
+    dlg.querySelectorAll('[data-fmt-next]').forEach(b => b.addEventListener('click', () => show(cur + 1)));
+    dlg.querySelector('[data-fmt-close]').addEventListener('click', close);
+    dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+    dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
+    const m = location.hash.match(/^#format-(\d+)$/);
+    if (m) show(+m[1] - 1, false);
+  }
+}
