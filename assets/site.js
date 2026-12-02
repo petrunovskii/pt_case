@@ -26,7 +26,7 @@
   const telegram=qs('.telegram-app');
   if(telegram){
     const rows=qsa('[data-channel]'),views=qsa('[data-channel-view]');
-    const activate=(id,updateHash=true,mobile=true)=>{if(!rows.some(r=>r.dataset.channel===id))id=rows[0].dataset.channel;rows.forEach(r=>{const on=r.dataset.channel===id;r.classList.toggle('active',on);r.setAttribute('aria-pressed',String(on));});views.forEach(v=>v.hidden=v.dataset.channelView!==id);if(mobile)document.body.classList.add('tg-chat-open');if(updateHash)history.replaceState(null,'','#'+id);const active=views.find(v=>!v.hidden);if(active)document.title=qs('h1',active).textContent+' · Посты для Telegram';};
+    const activate=(id,updateHash=true,mobile=true)=>{if(!rows.some(r=>r.dataset.channel===id))id=rows[0].dataset.channel;rows.forEach(r=>{const on=r.dataset.channel===id;r.classList.toggle('active',on);r.setAttribute('aria-pressed',String(on));});views.forEach(v=>v.hidden=v.dataset.channelView!==id);if(mobile)document.body.classList.add('tg-chat-open');if(updateHash)history.replaceState(null,'','#'+id);const active=views.find(v=>!v.hidden);if(active)document.title=qs('h1',active).textContent+'. Посты для Telegram';};
     rows.forEach(r=>r.addEventListener('click',()=>activate(r.dataset.channel)));
     const hash=location.hash.slice(1);activate(hash||'banksta',false,Boolean(hash));
     addEventListener('hashchange',()=>activate(location.hash.slice(1),false,true));
