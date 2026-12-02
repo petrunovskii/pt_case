@@ -519,7 +519,7 @@ summary::after{display:none}
 .stats-row{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 @media print{.cta-card{background:#f4f5f6!important;color:#111!important;border:1px solid #ddd}}
 /* Выравнивание текста по ширине, с переносами */
-.prose p,.prose li,.brief,.key-message p,.idea-card p,.audience-panel p,.intro p,.lead-note,.tg-message-text p,.format-card p,.link-panel p,.bubble-detail p{text-align:justify;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:6 3 3}
+.prose p,.prose li,.brief,.key-message p,.idea-card p,.audience-panel p,.intro p,.lead-note,.tg-message-text p,.format-card p,.link-panel p,.bubble-detail p{text-align:justify;-webkit-hyphens:manual;hyphens:manual}
 .data-table td p,.data-table th p,.sheet-link *{text-align:left;hyphens:manual}
 .cta-card{margin:8px 0 34px}
 .more-link{margin:0 0 28px;font-size:16px;color:var(--soft-ink)}
@@ -625,7 +625,7 @@ summary::after{display:none}
 .landing-card{border-radius:24px;border:1px solid #ff3b4e40;background:linear-gradient(150deg,#2a0c11 0%,#121418 40%,#0a0b0d 100%);padding:30px 30px 14px;margin:0 0 34px;box-shadow:inset 0 1px 0 #ffffff12}
 .landing-badge{display:inline-block;font-size:12px;font-weight:600;color:#fff;background:var(--tile);border-radius:30px;padding:5px 12px;margin-bottom:14px}
 .landing-head h3{font-size:clamp(26px,2.4vw,34px);margin:0 0 12px}
-.landing-head>p{font-size:17px;line-height:1.6;color:var(--soft-ink);max-width:860px;text-align:justify;hyphens:auto}
+.landing-head>p{font-size:17px;line-height:1.6;color:var(--soft-ink);max-width:860px;text-align:justify;hyphens:manual}
 .landing-dates{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
 .landing-dates span{padding:9px 14px;border-radius:12px;background:#ffffff0a;border:1px solid var(--line);font-size:14px;color:#fff}
 .landing-dates small{display:block;font-size:11px;color:var(--muted)}
@@ -633,9 +633,9 @@ summary::after{display:none}
 .landing-blocks li{counter-increment:lb;position:relative;padding:18px 18px 16px 58px;border-radius:16px;background:#ffffff07;border:1px solid var(--line)}
 .landing-blocks li::before{content:counter(lb);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:8px;background:#ff3b4e26;color:#ff8a96;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .landing-blocks h4{margin:2px 0 6px;font-size:17px}
-.landing-blocks p{margin:0;font-size:14.5px;line-height:1.55;color:var(--soft-ink);text-align:justify;hyphens:auto}
+.landing-blocks p{margin:0;font-size:14.5px;line-height:1.55;color:var(--soft-ink);text-align:justify;hyphens:manual}
 .mat-grid{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.mat-grid li{padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:15px;line-height:1.5;color:var(--soft-ink);text-align:justify;hyphens:auto}
+.mat-grid li{padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:15px;line-height:1.5;color:var(--soft-ink);text-align:justify;hyphens:manual}
 .phase-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 10px}
 .po-card{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 22px 14px;border-radius:var(--radius);border:1px solid var(--line);background:var(--card);transition:border-color .2s}
 .po-card:hover{border-color:var(--line-2)}
@@ -670,7 +670,7 @@ summary::after{display:none}
 .tg-subs{font-size:13px;color:var(--tg-muted)}
 .tg-profile dl{text-align:left;margin:18px 0 0}
 .tg-profile dt{font-size:12px;color:var(--tg-muted);margin:14px 0 4px}
-.tg-profile dd{margin:0;font-size:14px;line-height:1.5;color:#e7edf3;text-align:justify;hyphens:auto}
+.tg-profile dd{margin:0;font-size:14px;line-height:1.5;color:#e7edf3;text-align:justify;hyphens:manual}
 .tg-profile dd a{color:var(--tg-accent)}
 .tg-angle ul{margin:0;padding-left:18px}.tg-angle li{margin-bottom:8px;line-height:1.5;color:#d9e2ea}
 .tg-angle p{color:#d9e2ea}
@@ -703,3 +703,4 @@ summary::after{display:none}
 .po-extra p{margin:0;font-size:14px;color:var(--soft-ink);line-height:1.5}
 .po-extra strong{color:#fff;white-space:nowrap}
 @media(max-width:900px){.po-extra{grid-template-columns:1fr}}
+.tg-profile dd{text-align:left}
