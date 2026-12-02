@@ -505,3 +505,9 @@ summary::after{display:none}
 @media(max-width:900px){.aud-grid{grid-template-columns:1fr 1fr}.phase{padding-left:16px}}
 @media(max-width:620px){.aud-grid{grid-template-columns:1fr}}
 @media print{.brief,.aud-grid li,.key-message{background:#f4f5f6!important;color:#111!important;border:1px solid #ddd}.key-message p{color:#111}}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 26px;max-width:none}
+.facts div{padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.facts span{display:block;font-size:13px;color:var(--accent);margin-bottom:6px;font-weight:500}
+.facts p{margin:0!important;font-size:16px;line-height:1.5;color:#fff}
+.full-reader>.doc-h1:first-child{margin-top:20px;border-top:0;padding-top:0}
+@media(max-width:620px){.facts{grid-template-columns:1fr}}
