@@ -697,3 +697,9 @@ summary::after{display:none}
 .tg-chat-area{background:#07060d url("tg-bg.jpg") center top/560px auto repeat}
 .tg-messages{background:linear-gradient(180deg,#07060d00 0,#07060d00 100%)}
 @media(max-width:620px){.tg-chat-area{background-size:390px auto}}
+.po-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 10px}
+.po-extra>div{padding:14px 22px;border-radius:var(--radius);border:1px dashed var(--line-2);background:transparent}
+.po-extra span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.po-extra p{margin:0;font-size:14px;color:var(--soft-ink);line-height:1.5}
+.po-extra strong{color:#fff;white-space:nowrap}
+@media(max-width:900px){.po-extra{grid-template-columns:1fr}}
