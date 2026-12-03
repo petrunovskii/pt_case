@@ -785,3 +785,21 @@ summary.vtl-row::after{display:none}
 .phase-overview{min-width:0}
 .task-mini>summary{padding:11px 16px;font-size:14px;font-weight:600;color:var(--muted);border:0}.task-mini>summary::after{display:none}
 .vtl-exp-note{margin:0 0 10px;padding:10px 14px;border-radius:12px;border:1px solid #ff9f4366;background:#ff9f4312;font-size:14.5px;color:var(--soft-ink)}.vtl-exp-note strong{color:#ffb56b}
+/* ---------- картинки на карточках главной ---------- */
+.case-grid .case-card{overflow:hidden;isolation:isolate}
+.case-grid .case-card::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--case-bg) center/cover no-repeat;opacity:.38;transition:opacity .3s,transform .6s;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 45%,transparent 100%)}
+.case-grid .case-card:hover::before{opacity:.55;transform:scale(1.04)}
+.case-grid .case-card:nth-child(1){--case-bg:url("case-1.jpg")}
+.case-grid .case-card:nth-child(2){--case-bg:url("case-2.jpg")}
+.case-grid .case-card:nth-child(3){--case-bg:url("case-3.jpg")}
+.case-grid .case-card:nth-child(4){--case-bg:url("case-4.jpg")}
+@media(min-width:1000px){.case-grid .case-card h2{min-height:2.4em;display:flex;align-items:flex-end}}
+/* ---------- переход к подробному описанию: заметный, но спокойный ---------- */
+.cta-card{background:linear-gradient(145deg,#ff334b1f,#ff334b0a);border:1px solid #ff334b73;box-shadow:none;padding:18px 80px 18px 24px}
+.cta-card span{color:#ff8a96;opacity:1;font-size:12.5px}
+.cta-card strong{font-size:clamp(17px,1.35vw,20px);font-weight:600}
+.cta-card::after{width:40px;height:40px;margin-top:-20px;background-color:#e0102a}
+.cta-card:hover{filter:none;border-color:#ff334b;background:linear-gradient(145deg,#ff334b2e,#ff334b12)}
+.site-footer .disclaimer{display:block;margin-top:4px;font-size:12px;color:var(--dim)}
+.tg-list-footer .disclaimer{display:block;margin-top:3px;font-size:11px;color:var(--dim)}
