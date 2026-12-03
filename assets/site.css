@@ -803,3 +803,23 @@ summary.vtl-row::after{display:none}
 .cta-card:hover{filter:none;border-color:#ff334b;background:linear-gradient(145deg,#ff334b2e,#ff334b12)}
 .site-footer .disclaimer{display:block;margin-top:4px;font-size:12px;color:var(--dim)}
 .tg-list-footer .disclaimer{display:block;margin-top:3px;font-size:11px;color:var(--dim)}
+
+/* Переход между кейсами в начале и в конце страницы */
+.case-jump{display:flex;justify-content:flex-end;min-width:0}
+.case-jump-top{margin:0 0 24px}
+.case-jump-bottom{margin:40px 0 24px}
+.case-jump-link{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px;max-width:100%;padding:11px 18px;border:1px solid #ff3b4e73;border-radius:12px;background:var(--accent-soft);color:var(--ink);font-size:14px;font-weight:500;line-height:1.35;transition:background .15s,border-color .15s}
+.case-jump-link:hover{background:#ff3b4e2e;border-color:var(--accent)}
+.case-jump-link svg{width:20px;height:20px;color:#ff8a96}
+.telegram-page{--header:76px;--case-jump-height:64px}
+.telegram-page>.case-jump{height:var(--case-jump-height);margin:0;padding:10px clamp(20px,3vw,52px);max-width:1720px;margin-inline:auto}
+.telegram-page>.case-jump-top{border-bottom:1px solid var(--line)}
+.telegram-page>.case-jump-bottom{border-top:1px solid var(--line)}
+.telegram-page .telegram-app{height:calc(100dvh - var(--header) - var(--case-jump-height) - var(--case-jump-height))}
+@media(max-width:900px){.telegram-page{--header:72px}}
+@media(max-width:620px){
+  .case-jump-link{width:100%}
+  .telegram-page{--header:118px}
+  .telegram-page .tg-info-panel{top:calc(var(--header) + var(--case-jump-height));bottom:var(--case-jump-height)}
+}
+@media print{.case-jump{display:none!important}}
