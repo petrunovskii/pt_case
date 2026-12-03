@@ -2,7 +2,9 @@
   'use strict';
   const qs=(s,r=document)=>r.querySelector(s),qsa=(s,r=document)=>[...r.querySelectorAll(s)];
   qsa('[data-mobile-menu]').forEach(b=>b.addEventListener('click',()=>{const on=document.body.classList.toggle('nav-open');b.setAttribute('aria-expanded',String(on));}));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.body.classList.remove('nav-open');qsa('[data-mobile-menu]').forEach(b=>b.setAttribute('aria-expanded','false'));}});
+  const closeMobileMenu=()=>{document.body.classList.remove('nav-open');qsa('[data-mobile-menu]').forEach(b=>b.setAttribute('aria-expanded','false'));};
+  qsa('.side-nav a').forEach(link=>link.addEventListener('click',closeMobileMenu));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileMenu();});
   const progress=qs('.reading-progress');
   if(progress){const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';};addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();}
   qsa('[data-print]').forEach(b=>b.addEventListener('click',()=>window.print()));
