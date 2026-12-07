@@ -436,6 +436,7 @@ h2{font-size:28px}
 }
 @media(max-width:360px){.case-switch a{padding-left:6px;padding-right:6px}.page-main{padding-left:16px;padding-right:16px}h1{font-size:34px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+.field-label{display:block;margin:0 0 4px;font-size:11.5px;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:#ff8a96;font-weight:600}
 @media print{
 html,body{background:#fff!important;color:#111!important}
 body{font:11pt/1.45 Inter,Arial,sans-serif}
