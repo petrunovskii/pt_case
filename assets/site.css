@@ -815,11 +815,11 @@ summary.vtl-row::after{display:none}
 .telegram-page>.case-jump{height:var(--case-jump-height);margin:0;padding:10px clamp(20px,3vw,52px);max-width:1720px;margin-inline:auto}
 .telegram-page>.case-jump-top{border-bottom:1px solid var(--line)}
 .telegram-page>.case-jump-bottom{border-top:1px solid var(--line)}
-.telegram-page .telegram-app{height:calc(100dvh - var(--header) - var(--case-jump-height) - var(--case-jump-height))}
+.telegram-page .telegram-app{height:calc(100dvh - var(--header) - var(--case-jump-height))}
 @media(max-width:900px){.telegram-page{--header:72px}}
 @media(max-width:620px){
   .case-jump-link{width:100%}
   .telegram-page{--header:118px}
-  .telegram-page .tg-info-panel{top:calc(var(--header) + var(--case-jump-height));bottom:var(--case-jump-height)}
+  .telegram-page .tg-info-panel{top:calc(var(--header) + var(--case-jump-height));bottom:0}
 }
 @media print{.case-jump{display:none!important}}
